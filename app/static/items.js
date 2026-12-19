@@ -159,7 +159,7 @@
     });
     tbody.innerHTML = rows.map(r => `
       <tr>
-        <td class="item" data-id="${esc(r.item_id)}"><div class="item-cell"><span class="mini-icon">${r.icon ? `<img src="${NWCard.iconUrl(r.icon)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span><span><a href="/item/${encodeURIComponent(r.item_id)}">${esc(r.name || r.item_id)}</a>${r.name && r.name !== r.item_id ? `<span class="iid">${esc(r.item_id)}</span>` : ''}</span></div></td>
+        <td class="item" data-id="${esc(r.item_id)}"><div class="item-cell"><span class="mini-icon">${r.icon ? `<img src="${NWCard.iconUrl(r.icon)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span><span><a href="${nwpUrl('/item/' + encodeURIComponent(r.item_id))}">${esc(r.name || r.item_id)}</a>${r.name && r.name !== r.item_id ? `<span class="iid">${esc(r.item_id)}</span>` : ''}</span></div></td>
         <td class="cat" data-col="category" data-label="${esc(t('col.category'))}">${esc(catLabel(r.category)).replace(/\//g, '/<wbr>')}</td>
         <td class="num" data-col="tier" data-label="${esc(t('item.tier'))}">${tierBadge(r.tier)}</td>
         <td class="num" data-col="gs" data-label="${esc(t('col.gs'))}">${r.gs_max ? (r.gs_min === r.gs_max ? r.gs_min : `${r.gs_min}–${r.gs_max}`) : '<span class="muted">–</span>'}</td>

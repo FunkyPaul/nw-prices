@@ -101,6 +101,24 @@ server {
 }
 ```
 
+Unter einem Pfad statt einer eigenen Domain (z. B. `https://example.com/nw-prices/`): Der Proxy entfernt den
+Pfad und schickt ihn in `X-Forwarded-Prefix` mit; die App baut dann alle Links und Anfragen damit. Caddy:
+
+```caddy
+redir /nw-prices /nw-prices/ 308
+handle_path /nw-prices/* {
+	request_body {
+		max_size 500MB
+	}
+	reverse_proxy 127.0.0.1:8000 {
+		header_up X-Forwarded-Prefix /nw-prices
+	}
+}
+```
+
+nginx: `location /nw-prices/ { proxy_pass http://127.0.0.1:8000/; proxy_set_header X-Forwarded-Prefix /nw-prices; … }`.
+Prüfen mit `python -m unittest discover -s tests`.
+
 ### Aktualisieren, Backup, Logs
 
 ```sh
