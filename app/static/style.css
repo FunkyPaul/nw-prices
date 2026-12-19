@@ -163,17 +163,17 @@ button.perk.sel { outline: 2px solid var(--gold); color: #fff; }
 #perkPanel .table-wrap { max-height: 440px; overflow: auto; }
 
 /* ---------- Tooltip-Karte im Spielstil ---------- */
-@font-face { font-family: 'Nimbus'; src: url('/static/nw/fonts/NimbusSanL.ttf') format('truetype'); font-weight: 400; }
-@font-face { font-family: 'Nimbus'; src: url('/static/nw/fonts/NimbusSanL-Bold.ttf') format('truetype'); font-weight: 700; }
-@font-face { font-family: 'Nimbus'; src: url('/static/nw/fonts/NimbusSanL-Italic.ttf') format('truetype'); font-style: italic; }
-@font-face { font-family: 'Caslon'; src: url('/static/nw/fonts/CaslonAntique.ttf') format('truetype'); }
-@font-face { font-family: 'Caslon'; src: url('/static/nw/fonts/CaslonAntique-Italic.ttf') format('truetype'); font-style: italic; }
+@font-face { font-family: 'Nimbus'; src: url('nw/fonts/NimbusSanL.ttf') format('truetype'); font-weight: 400; }
+@font-face { font-family: 'Nimbus'; src: url('nw/fonts/NimbusSanL-Bold.ttf') format('truetype'); font-weight: 700; }
+@font-face { font-family: 'Nimbus'; src: url('nw/fonts/NimbusSanL-Italic.ttf') format('truetype'); font-style: italic; }
+@font-face { font-family: 'Caslon'; src: url('nw/fonts/CaslonAntique.ttf') format('truetype'); }
+@font-face { font-family: 'Caslon'; src: url('nw/fonts/CaslonAntique-Italic.ttf') format('truetype'); font-style: italic; }
 
 .nwc {
   --c0: #dddddd; --c1: #666666; --c2: #2e3236;
   width: 380px; max-width: 100%; font-family: 'Nimbus', system-ui, sans-serif; font-size: 15px; line-height: 1.3;
   color: #ebe3d6; background: #000;
-  border: 10px solid transparent; border-image: url('/static/nw/frame-bg.png') 17 / 10px stretch;
+  border: 10px solid transparent; border-image: url('nw/frame-bg.png') 17 / 10px stretch;
   box-shadow: 0 10px 40px #000c;
 }
 .nwc-uncommon  { --c0: #34ec5b; --c1: #00ab1a; --c2: #19451c; }
@@ -184,7 +184,7 @@ button.perk.sel { outline: 2px solid var(--gold); color: #fff; }
 .nwc-head {
   display: flex; gap: .8rem; padding: 7px; position: relative;
   background: var(--head-bg) 50% 50% / cover, var(--c2);
-  border: 1px solid transparent; border-image: url('/static/nw/frame-border.png') 2 / 1px stretch;
+  border: 1px solid transparent; border-image: url('nw/frame-border.png') 2 / 1px stretch;
 }
 .nwc-icon {
   width: 100px; height: 100px; flex: none; position: relative;
@@ -199,7 +199,7 @@ button.perk.sel { outline: 2px solid var(--gold); color: #fff; }
 .nwc-rarity { color: var(--c0); font-size: 16px; margin-top: .5rem; }
 .nwc-type { color: #ebe3d6; font-size: 16px; }
 .nwc-body { padding: 12px 16px 14px; }
-.nwc-sec + .nwc-sec { margin-top: 9px; padding-top: 9px; background: url('/static/nw/frame-divider.png') top / auto 1px repeat-x; background-blend-mode: normal; position: relative; }
+.nwc-sec + .nwc-sec { margin-top: 9px; padding-top: 9px; background: url('nw/frame-divider.png') top / auto 1px repeat-x; background-blend-mode: normal; position: relative; }
 .nwc-sec + .nwc-sec::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: #ffffff1f; }
 .nwc-gs { display: flex; align-items: center; gap: .3rem; margin-bottom: .35rem; }
 .nwc-gs img { width: 40px; height: 40px; }
@@ -226,8 +226,8 @@ button.perk.sel { outline: 2px solid var(--gold); color: #fff; }
 .grid tbody tr.selected { background: #2e2719; }
 .grid tbody tr[data-i] { cursor: pointer; }
 .grid td.item .item-cell { display: flex; align-items: center; gap: .55rem; }
-.mini-icon { width: 34px; height: 34px; flex: none; position: relative; background: url('/static/nw/itemraritybgsquare0.png') 0 0 / 100% 100%;
-  border: 1px solid transparent; border-image: url('/static/nw/itembgsquare0.png') 2 / 1px stretch; }
+.mini-icon { width: 34px; height: 34px; flex: none; position: relative; background: url('nw/itemraritybgsquare0.png') 0 0 / 100% 100%;
+  border: 1px solid transparent; border-image: url('nw/itembgsquare0.png') 2 / 1px stretch; }
 .mini-icon img { position: absolute; inset: 1px; width: calc(100% - 2px); height: calc(100% - 2px); object-fit: cover; }
 @media (max-width: 1000px) {
   .item-layout { grid-template-columns: minmax(0, 1fr); }

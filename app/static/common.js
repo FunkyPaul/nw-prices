@@ -41,13 +41,16 @@ function fmtDate(iso) {
 }
 function fmtDay(ts) { return new Date(ts).toLocaleDateString(window.LOCALE); }
 
+// Pfad, unter dem die App laeuft ('' oder z. B. '/nw-prices'); alle festen Pfade gehen hier durch.
+function nwpUrl(path) { return (window.NWP_BASE || '') + path; }
+
 async function api(url, body) {
   const opt = body instanceof FormData
     ? { method: 'POST', body, headers: { 'X-NWP': '1' } }
     : body !== undefined
       ? { method: 'POST', body: JSON.stringify(body), headers: { 'X-NWP': '1', 'Content-Type': 'application/json' } }
       : {};
-  const r = await fetch(url, opt);
+  const r = await fetch(url.startsWith('/') ? nwpUrl(url) : url, opt);
   const data = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(data.error || `HTTP ${r.status}`);
   return data;

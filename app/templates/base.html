@@ -53,6 +53,7 @@
   window.IS_ADMIN = {{ is_admin|tojson }};
   window.SERVER_COOKIE = {{ server_cookie|tojson }};
   window.SERVER = {{ (server.id if server else none)|tojson }};
+  window.NWP_BASE = {{ request.script_root|tojson }};
 </script>
 <script src="{{ url_for('static', filename='common.js') }}"></script>
 <script src="{{ url_for('static', filename='card.js') }}"></script>

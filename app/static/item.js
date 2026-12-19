@@ -122,7 +122,7 @@
     const s = data.stats;
     if (data.category) {
       $('crumbCat').textContent = '› ' + data.category.split('/').join(' › ');
-      $('backBtn').href = '/?cat=' + encodeURIComponent(data.category);
+      $('backBtn').href = nwpUrl('/?cat=' + encodeURIComponent(data.category));
     }
     const tier = data.listings.length ? Math.max(...data.listings.map(l => l.tier || 0)) : null;
     const cards = [

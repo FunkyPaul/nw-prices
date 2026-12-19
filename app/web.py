@@ -31,7 +31,8 @@ ICON_CACHE = os.environ.get('NWP_ICON_CACHE', os.path.join(os.path.dirname(os.pa
 ICON_PATH_RE = re.compile(r'^lyshineui/images/[a-z0-9_./-]+\.(webp|png)$')
 
 app = Flask(__name__)
-app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)   # hinter Caddy/nginx
+# hinter Caddy/nginx; X-Forwarded-Prefix setzt den Pfad, unter dem die App laeuft (z. B. /nw-prices)
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
 
 
 def _secret_key():
@@ -150,8 +151,9 @@ def auth_and_csrf():
 @app.get('/login')
 def login_page():
     nxt = request.args.get('next') or '/'
-    if not nxt.startswith('/') or nxt.startswith('//'):
+    if not nxt.startswith('/') or nxt.startswith('//') or '\\' in nxt:
         nxt = '/'
+    nxt = request.script_root + nxt   # 'next' kommt ohne Praefix (request.full_path)
     return render_template('login.html', page='login', next=nxt, private=PRIVATE)
 
 
